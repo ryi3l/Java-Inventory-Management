@@ -6,116 +6,133 @@ public class Inventory {
 
     private static Scanner scanner = new Scanner(System.in);
 
-    // 1. Cleaner Variables: Only keep what belongs to the whole Inventory
-    private int numberOfProducts;
-    private Product[] productList; // The single array holding Product objects
+    int numberOfProducts;
+    boolean isEmpty = true;
+    int[] ids;
+    String[] names;
+    double[] prices;
+    int[] quantities;
+
+    int id;
+    String name;
+    double price;
+    int quantity;
+
+    Product product = new Product(id, name, price, quantity);
+
 
     public Inventory() {
-        // Build the array to hold up to 100 products
-        this.productList = new Product[100];
-        this.numberOfProducts = 0;
+        this.ids = new int[100];
+        this.names = new String[100];
+        this.prices = new double[100];
+        this.quantities = new int[100];
     }
 
-    public void addProduct() {
-        // 2. Fixed Scope: Variables for gathering data only live inside this method
+    public void addProduct(){
         System.out.print("Enter product ID: ");
-        int id = scanner.nextInt();
+        id = scanner.nextInt();
+        scanner.nextLine();
+        System.out.print("Enter product name: ");
+        name = scanner.nextLine();
+        System.out.print("Enter product price: ");
+        price = scanner.nextDouble();
+        System.out.print("Enter product quantity: ");
+        quantity = scanner.nextInt();
+
+        ids[numberOfProducts] = id;
+        names[numberOfProducts] = name;
+        prices[numberOfProducts] = price;
+        quantities[numberOfProducts] = quantity;
+        numberOfProducts++;
+    }
+
+    public void viewProducts(){
+        for(int i = 0; i < numberOfProducts; i++){
+            System.out.println("id: " + ids[i] + " | " + "name: " + names[i] + " | " +
+                    "price: $" + prices[i] + " | " + "quantity: " + quantities[i] + " | ");
+        }
+    }
+
+    public void searchProducts(){
+        int indexOfId = -1;
+        boolean notExist = true;
+        String choice;
+
         scanner.nextLine();
 
-        System.out.print("Enter product name: ");
-        String name = scanner.nextLine();
+        while(notExist) {
+            System.out.print("Search by ID or Name?: ");
+            choice = scanner.nextLine().toUpperCase();
 
-        System.out.print("Enter product price: ");
-        double price = scanner.nextDouble();
+            if (choice.equals("ID")) {
+                System.out.print("Type the ID of the product: ");
+                id = scanner.nextInt();
+                scanner.nextLine();
+                for (int i = 0; i < numberOfProducts; i++) {
 
-        System.out.print("Enter product quantity: ");
-        int quantity = scanner.nextInt();
+                    if (ids[i] == id) {
+                        indexOfId = i;
+                    }
+                }
 
-        // Build the single product bundle and save it into the array
-        Product newProduct = new Product(id, name, price, quantity);
-        productList[numberOfProducts] = newProduct;
-        numberOfProducts++;
-
-        System.out.println("Product added successfully!");
-    }
-
-    public void viewProducts() {
-        for (int i = 0; i < numberOfProducts; i++) {
-            // Extract the product bundle from the current slot
-            Product p = productList[i];
-
-            // Use getters to print its private data
-            System.out.println("id: " + p.getId() + " | name: " + p.getName() +
-                    " | price: $" + p.getPrice() + " | quantity: " + p.getQuantity());
-        }
-    }
-
-    public void searchProducts() {
-        int indexOfId = -1;
-
-        // 3. Removed Infinite Loop: It asks once. If it fails, the method ends.
-        System.out.print("Search by ID or Name?: ");
-        String choice = scanner.nextLine().toUpperCase();
-
-        if (choice.equals("ID")) {
-            System.out.print("Type the ID of the product: ");
-            int searchId = scanner.nextInt();
-            scanner.nextLine();
-
-            for (int i = 0; i < numberOfProducts; i++) {
-                if (productList[i].getId() == searchId) {
-                    indexOfId = i;
-                    break; // 4. Added break to stop searching once found!
+                if (indexOfId == -1) {
+                    System.out.println("ERRROR: No product found with id: " + id);
+                } else {
+                    System.out.println("You have selected this product:");
+                    System.out.println("id: " + ids[indexOfId] + " | " + "name: " + names[indexOfId] + " | " +
+                            "price: $" + prices[indexOfId] + " | " + "quantity: " + quantities[indexOfId] + " | ");
+                    notExist = false;
                 }
             }
-        } else if (choice.equals("NAME")) {
-            System.out.print("Type the name of the product: ");
-            String searchName = scanner.nextLine();
+            else if(choice.equals("NAME")){
+                System.out.print("Type the name of the product: ");
+                name = scanner.nextLine();
+                for (int i = 0; i < numberOfProducts; i++) {
 
-            for (int i = 0; i < numberOfProducts; i++) {
-                // .equalsIgnoreCase ignores capital letters
-                if (productList[i].getName().equalsIgnoreCase(searchName)) {
-                    indexOfId = i;
-                    break; // 4. Added break!
+                    if (names[i].equals(name)) {
+                        indexOfId = i;
+                    }
+                }
+
+                if (indexOfId == -1) {
+                    System.out.println("ERRROR: No product found with name: " + name);
+                } else {
+                    System.out.println("You have selected this product:");
+                    System.out.println("id: " + ids[indexOfId] + " | " + "name: " + names[indexOfId] + " | " +
+                            "price: $" + prices[indexOfId] + " | " + "quantity: " + quantities[indexOfId] + " | ");
+                    notExist = false;
                 }
             }
         }
 
-        if (indexOfId == -1) {
-            System.out.println("ERROR: No matching product found.");
-        } else {
-            Product foundProduct = productList[indexOfId];
-            System.out.println("You have selected this product:");
-            System.out.println("id: " + foundProduct.getId() + " | name: " + foundProduct.getName() +
-                    " | price: $" + foundProduct.getPrice() + " | quantity: " + foundProduct.getQuantity());
-        }
     }
 
     public void updateStock() {
+
         int indexOfId = -1;
+        boolean notExist = true;
 
-        System.out.print("Type the ID of the product to update: ");
-        int searchId = scanner.nextInt();
+        while(notExist) {
+            System.out.print("Type the ID of the product: ");
+            id = scanner.nextInt();
+            for (int i = 0; i < numberOfProducts; i++) {
 
-        for (int i = 0; i < numberOfProducts; i++) {
-            if (productList[i].getId() == searchId) {
-                indexOfId = i;
-                break; // 4. Added break!
+                if (ids[i] == id) {
+                    indexOfId = i;
+                }
+            }
+
+            if (indexOfId == -1) {
+                System.out.println("ERRROR: No product found with id: " + id);
+            } else {
+                System.out.println("You have selected this product:");
+                System.out.println("id: " + ids[indexOfId] + " | " + "name: " + names[indexOfId] + " | " +
+                        "price: $" + prices[indexOfId] + " | " + "quantity: " + quantities[indexOfId] + " | ");
+                notExist = false;
             }
         }
 
-        if (indexOfId == -1) {
-            System.out.println("ERROR: No product found with id: " + searchId);
-        } else {
-            Product foundProduct = productList[indexOfId];
-            System.out.println("Current stock for " + foundProduct.getName() + " is: " + foundProduct.getQuantity());
-
-            System.out.print("Enter the updated stock: ");
-            int newQuantity = scanner.nextInt();
-
-            // Use the setter method from your Product class to change it safely
-            foundProduct.setQuantity(newQuantity);
-            System.out.println("Stock updated successfully!");
-        }
+        System.out.print("Enter the updated stock: ");
+        quantities[indexOfId] = scanner.nextInt();
     }
 }
