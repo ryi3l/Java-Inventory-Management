@@ -7,49 +7,31 @@ public class Inventory {
     private static Scanner scanner = new Scanner(System.in);
 
     int numberOfProducts;
-    boolean isEmpty = true;
-    int[] ids;
-    String[] names;
-    double[] prices;
-    int[] quantities;
-
-    int id;
-    String name;
-    double price;
-    int quantity;
-
-    Product product = new Product(id, name, price, quantity);
-
+    Product[] products;
 
     public Inventory() {
-        this.ids = new int[100];
-        this.names = new String[100];
-        this.prices = new double[100];
-        this.quantities = new int[100];
+        this.products = new Product[100];
     }
 
     public void addProduct(){
         System.out.print("Enter product ID: ");
-        id = scanner.nextInt();
+        int id = scanner.nextInt();
         scanner.nextLine();
         System.out.print("Enter product name: ");
-        name = scanner.nextLine();
+        String name = scanner.nextLine();
         System.out.print("Enter product price: ");
-        price = scanner.nextDouble();
+        double price = scanner.nextDouble();
         System.out.print("Enter product quantity: ");
-        quantity = scanner.nextInt();
+        int quantity = scanner.nextInt();
 
-        ids[numberOfProducts] = id;
-        names[numberOfProducts] = name;
-        prices[numberOfProducts] = price;
-        quantities[numberOfProducts] = quantity;
+        Product newProduct = new Product(id, name, price, quantity);
+        products[numberOfProducts] = newProduct;
         numberOfProducts++;
     }
 
     public void viewProducts(){
         for(int i = 0; i < numberOfProducts; i++){
-            System.out.println("id: " + ids[i] + " | " + "name: " + names[i] + " | " +
-                    "price: $" + prices[i] + " | " + "quantity: " + quantities[i] + " | ");
+            System.out.println(products[i]);
         }
     }
 
@@ -66,11 +48,10 @@ public class Inventory {
 
             if (choice.equals("ID")) {
                 System.out.print("Type the ID of the product: ");
-                id = scanner.nextInt();
+                int id = scanner.nextInt();
                 scanner.nextLine();
                 for (int i = 0; i < numberOfProducts; i++) {
-
-                    if (ids[i] == id) {
+                    if (products[i].getId() == id) {
                         indexOfId = i;
                     }
                 }
@@ -79,17 +60,15 @@ public class Inventory {
                     System.out.println("ERRROR: No product found with id: " + id);
                 } else {
                     System.out.println("You have selected this product:");
-                    System.out.println("id: " + ids[indexOfId] + " | " + "name: " + names[indexOfId] + " | " +
-                            "price: $" + prices[indexOfId] + " | " + "quantity: " + quantities[indexOfId] + " | ");
+                    System.out.println(products[indexOfId]);
                     notExist = false;
                 }
             }
             else if(choice.equals("NAME")){
                 System.out.print("Type the name of the product: ");
-                name = scanner.nextLine();
+                String name = scanner.nextLine();
                 for (int i = 0; i < numberOfProducts; i++) {
-
-                    if (names[i].equals(name)) {
+                    if (products[i].getName().equals(name)) {
                         indexOfId = i;
                     }
                 }
@@ -98,13 +77,11 @@ public class Inventory {
                     System.out.println("ERRROR: No product found with name: " + name);
                 } else {
                     System.out.println("You have selected this product:");
-                    System.out.println("id: " + ids[indexOfId] + " | " + "name: " + names[indexOfId] + " | " +
-                            "price: $" + prices[indexOfId] + " | " + "quantity: " + quantities[indexOfId] + " | ");
+                    System.out.println(products[indexOfId]);
                     notExist = false;
                 }
             }
         }
-
     }
 
     public void updateStock() {
@@ -114,10 +91,9 @@ public class Inventory {
 
         while(notExist) {
             System.out.print("Type the ID of the product: ");
-            id = scanner.nextInt();
+            int id = scanner.nextInt();
             for (int i = 0; i < numberOfProducts; i++) {
-
-                if (ids[i] == id) {
+                if (products[i].getId() == id) {
                     indexOfId = i;
                 }
             }
@@ -126,13 +102,12 @@ public class Inventory {
                 System.out.println("ERRROR: No product found with id: " + id);
             } else {
                 System.out.println("You have selected this product:");
-                System.out.println("id: " + ids[indexOfId] + " | " + "name: " + names[indexOfId] + " | " +
-                        "price: $" + prices[indexOfId] + " | " + "quantity: " + quantities[indexOfId] + " | ");
+                System.out.println(products[indexOfId]);
                 notExist = false;
             }
         }
 
         System.out.print("Enter the updated stock: ");
-        quantities[indexOfId] = scanner.nextInt();
+        products[indexOfId].setQuantity(scanner.nextInt());
     }
 }
