@@ -138,17 +138,10 @@ public class Inventory {
                     System.out.println("Removed product:");
                     System.out.println(products[indexOfId]);
 
-                    products[indexOfId] = null;
-
-                    for (int j = 0; j < products.length; j++) {
-                        if (products[j] == null) {
-                            for (int h = j; h < products.length - 1; h++) {
-                                products[h] = products[h + 1];
-                            }
-
-                            products[products.length - 1] = null;
-                        }
+                    for (int i = indexOfId; i < numberOfProducts - 1; i++) {
+                        products[i] = products[i + 1];
                     }
+                    products[numberOfProducts - 1] = null;
 
                     numberOfProducts--;
                     notExist = false;
@@ -169,17 +162,10 @@ public class Inventory {
                     System.out.println("Removed product:");
                     System.out.println(products[indexOfId]);
 
-                    products[indexOfId] = null;
-
-                    for (int j = 0; j < products.length; j++) {
-                        if (products[j] == null) {
-                            for (int h = j; h < products.length - 1; h++) {
-                                products[h] = products[h + 1];
-                            }
-
-                            products[products.length - 1] = null;
-                        }
+                    for (int i = indexOfId; i < numberOfProducts - 1; i++) {
+                        products[i] = products[i + 1];
                     }
+                    products[numberOfProducts - 1] = null;
 
                     numberOfProducts--;
                     notExist = false;
