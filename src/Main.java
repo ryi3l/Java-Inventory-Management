@@ -50,10 +50,9 @@ public class Main {
                     inventory.updateStock();
                 }
                 case 5 -> {
-                    System.out.println(5);
+                    inventory.removeProduct();
                 }
                 case 6 -> {
-                    System.out.println(6);
                     isRunning = false;
                 }
                 default -> {
