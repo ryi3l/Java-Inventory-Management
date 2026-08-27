@@ -8,7 +8,7 @@ A simple console-based inventory management system built in Java as a learning p
 - **View Products** — Display all products currently stored in the inventory.
 - **Search Product** — Look up a product by either its ID or its Name.
 - **Update Stock** — Find a product by ID and update its quantity.
-- **Remove Product** — 🚧 *Planned, not yet implemented.*
+- **Remove Product** — Search by ID or Name and remove the matching product from the inventory.
 - **Exit** — Cleanly exits the program.
 
 ## Project Structure
@@ -24,9 +24,11 @@ src/
 ## How It Works
 
 - `Main.java` displays a menu in a loop and reads the user's numeric choice with `Scanner`.
-- Based on the choice, it calls the corresponding method on an `Inventory` object (`addProduct()`, `viewProducts()`, `searchProducts()`, `updateStock()`).
-- `Inventory.java` currently stores product data using **parallel arrays** (`ids[]`, `names[]`, `prices[]`, `quantities[]`) rather than an array of `Product` objects. This works but is a known limitation — see *Notes & Future Improvements* below.
-- `Product.java` is a simple object with a constructor and a `toString()` override for clean display formatting, though it isn't fully wired into `Inventory` yet.
+- Based on the choice, it calls the corresponding method on an `Inventory` object (`addProduct()`, `viewProducts()`, `searchProducts()`, `updateStock()`, `removeProduct()`).
+- `Inventory.java` stores products in a single `Product[]` array, along with a `numberOfProducts` counter to track how many slots are filled. Adding a product creates a new `Product` object and inserts it at the next open index.
+- Searching and updating loop through the array and compare each product's ID (via `getId()`) or name (via `getName()`) against the user's input.
+- Removing a product finds the matching index, then shifts every subsequent product one position to the left to close the gap, sets the now-unused last slot to `null`, and decrements `numberOfProducts`.
+- `Product.java` encapsulates its fields as `private` and exposes them through getters (and a `setQuantity()` setter for stock updates), with a `toString()` override for clean display formatting.
 
 ## Requirements
 
@@ -50,11 +52,11 @@ java Main
 
 This project is a work in progress as I continue learning Java. Planned improvements include:
 
-- Implement the **Remove Product** feature.
-- Refactor `Inventory` to store an array of `Product` objects instead of four parallel arrays — this will simplify the code and reduce the risk of the arrays getting out of sync.
 - Add input validation (e.g., handle non-numeric input, duplicate IDs, negative quantities).
-- Add basic error handling to prevent crashes on invalid input.
+- Add basic error handling to prevent crashes on invalid input (e.g., `InputMismatchException` from `Scanner`).
+- Replace the fixed-size `Product[100]` array with a dynamic structure (`ArrayList`) once collections are covered, removing the 100-product limit.
+- Consider adding a "Search by partial name" option instead of requiring an exact match.
 
 ## About This Project
 
-This project was built as a hands-on exercise to practice core Java concepts: classes and objects, constructors, arrays, `Scanner` input, `switch` statements, and loops. It's part of an ongoing series of Java projects built while learning the language.
+This project was built as a hands-on exercise to practice core Java concepts: classes and objects, constructors, encapsulation (private fields with getters/setters), arrays and array manipulation (including shifting elements to remove an item), `Scanner` input, `switch` statements, and loops. It's part of an ongoing series of Java projects built while learning the language.
